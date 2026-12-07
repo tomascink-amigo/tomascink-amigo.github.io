@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Středisko Rotunda Hradec Králové – Junák – český skaut, z. s.</title>
+  <meta name="description" content="Skautské středisko Rotunda Hradec Králové v Šimkových sadech. Čtyři oddíly pro děti od 4 let, pravidelné schůzky, výpravy, letní tábory a Skautská kapela.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-950: #102a1f;
+      --forest-900: #1b4332;
+      --forest-800: #245740;
+      --forest-700: #2d6a4f;
+      --forest-600: #40916c;
+      --forest-100: #e8f3ec;
+      --forest-50: #f3f9f5;
+
+      --warm-600: #9f6718;
+      --warm-500: #c58425;
+      --warm-100: #fbf3e4;
+      --warm-50: #fdfaf3;
+
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --border: #e3e7e2;
+      --border-strong: #cdd5cc;
+
+      --text: #18231e;
+      --text-muted: #4b5d53;
+      --text-soft: #687a70;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 8px rgba(16, 42, 31, 0.05);
+      --shadow-md: 0 10px 30px rgba(16, 42, 31, 0.08);
+      --shadow-lg: 0 20px 50px rgba(16, 42, 31, 0.14);
+
+      --container: 1140px;
+      --header-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--forest-950);
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: var(--forest-700);
+      text-decoration: none;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    a:hover {
+      color: var(--forest-900);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--forest-600);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--forest-900);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      z-index: 2000;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tint {
+      background: linear-gradient(180deg, var(--forest-50) 0%, var(--bg) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest-700);
+      background: var(--forest-100);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--forest-900);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-800);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--forest-900);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--forest-50);
+      border-color: var(--forest-700);
+      color: var(--forest-950);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--forest-950);
+    }
+
+    .btn-light:hover {
+      background: var(--warm-100);
+      color: var(--forest-950);
+      transform: translateY(-1px);
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(250, 250, 247, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--forest-950);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.15;
+    }
+
+    .brand:hover {
+      color: var(--forest-800);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.18);
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--forest-900);
+      background: var(--forest-100);
+    }
+
+    .nav-cta {
+      margin-left: 0.5rem;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.875rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--forest-950);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 4.5rem;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(64, 145, 108, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(197, 132, 37, 0.10), transparent 40%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      background: var(--forest-100);
+      color: var(--forest-900);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--forest-600);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      margin-bottom: 1.1rem;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: var(--forest-700);
+    }
+
+    .hero-text {
+      font-size: 1.075rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      color: var(--forest-900);
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 6px solid #fff;
+      background: var(--forest-900);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background: rgba(16, 42, 31, 0.86);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* About & Values */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--warm-50);
+      border: 1px solid #ece3ce;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .value-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      font-size: 0.935rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .value-check {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--forest-100);
+      color: var(--forest-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Units / Oddíly */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .unit-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: var(--bg);
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .unit-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .unit-age {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--forest-800);
+      background: var(--forest-100);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .unit-schedule {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--warm-50);
+      border: 1px solid #ede2c9;
+      color: #5c3c09;
+      padding: 0.65rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .unit-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .unit-contacts {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .unit-person {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .unit-person-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .unit-person-role {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .unit-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .unit-extra {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--forest-50);
+      color: var(--forest-800);
+      border: 1px solid #cfe3d6;
+    }
+
+    .chip-link:hover {
+      background: var(--forest-100);
+      color: var(--forest-950);
+    }
+
+    /* CTA Banner */
+    .cta-section {
+      padding: 0;
+    }
+
+    .cta-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      background: var(--forest-950);
+    }
+
+    .cta-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+    }
+
+    .cta-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(16, 42, 31, 0.92) 0%, rgba(27, 67, 50, 0.78) 65%, rgba(27, 67, 50, 0.55) 100%);
+    }
+
+    .cta-banner-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 2.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      color: #fff;
+    }
+
+    .cta-banner-content h2 {
+      color: #fff;
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      max-width: 650px;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-banner-content p {
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    /* News & Events */
+    .news-events-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .column-title {
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .news-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest-700);
+      margin-bottom: 0.4rem;
+    }
+
+    .news-card h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .news-card p {
+      font-size: 0.935rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .news-card p + p {
+      margin-top: 0.5rem;
+    }
+
+    .events-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .events-note {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .event-list {
+      list-style: none;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .event-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .event-date {
+      font-weight: 700;
+      color: var(--forest-800);
+      font-size: 0.85rem;
+      background: var(--forest-50);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .camp-box {
+      background: var(--warm-50);
+      border: 1px solid #ede2c9;
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .camp-box h4 {
+      font-size: 1rem;
+      color: #5c3c09;
+      margin-bottom: 0.35rem;
+    }
+
+    .camp-box p {
+      font-size: 0.9rem;
+      color: #6b4c18;
+      margin: 0;
+    }
+
+    /* Gallery */
+    .gallery-demo-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--warm-50);
+      border: 1px solid #eadcc0;
+      color: #5c3c09;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .album-tab {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.18s ease;
+    }
+
+    .album-tab:hover {
+      border-color: var(--forest-700);
+      color: var(--forest-900);
+    }
+
+    .album-tab.active {
+      background: var(--forest-900);
+      border-color: var(--forest-900);
+      color: #fff;
+    }
+
+    .album-tab-date {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-card {
+      position: relative;
+      border: none;
+      padding: 0;
+      background: var(--forest-100);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      display: block;
+      width: 100%;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-card-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.75rem 0.9rem 0.75rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 42, 31, 0.82) 100%);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .gallery-status {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .gallery-archive {
+      margin-top: 1.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(10, 22, 16, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      top: 1rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.92rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .lightbox-top > * {
+      pointer-events: auto;
+    }
+
+    .lightbox-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: min(1100px, 92vw);
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3001;
+    }
+
+    .lightbox-prev {
+      left: 1.25rem;
+    }
+
+    .lightbox-next {
+      right: 1.25rem;
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    /* Documents */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+    }
+
+    .doc-card:hover {
+      border-color: var(--forest-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--text);
+    }
+
+    .doc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--forest-100);
+      color: var(--forest-800);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .doc-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .doc-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--forest-700);
+    }
+
+    /* Contacts */
+    .leaders-main-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .leader-featured {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .leader-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 4px solid var(--forest-100);
+      background: var(--forest-50);
+    }
+
+    .leader-avatar-petra {
+      object-position: center 22%;
+    }
+
+    .leader-avatar-anna {
+      object-position: 25% 75%;
+    }
+
+    .leader-name {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .leader-role {
+      font-size: 0.9rem;
+      color: var(--forest-700);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .contact-line:hover {
+      color: var(--forest-700);
+    }
+
+    .leaders-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .leader-compact {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .leader-compact h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .leader-compact .leader-role {
+      font-size: 0.84rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .location-card,
+    .map-card,
+    .unit-card,
+    .news-card,
+    .events-box {
+      min-width: 0;
+    }
+
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .info-dl {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-dl dt {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-dl dd {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-frame {
+      width: 100%;
+      flex-grow: 1;
+      min-height: 290px;
+      border: 0;
+    }
+
+    .map-footer {
+      padding: 0.75rem 1.15rem;
+      background: var(--forest-50);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .supporters-bar {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .supporters-bar h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .supporters-bar p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .supporter-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-950);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 2.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .units-grid,
+      .news-events-grid,
+      .leaders-main-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 2.75rem 0 3.25rem;
+      }
+
+      section {
+        padding: 3.75rem 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .site-nav {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - var(--header-h));
+        overflow-y: auto;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        padding: 1rem 1.25rem 1.5rem;
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+      }
+
+      .site-nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.3rem;
+      }
+
+      .nav-link {
+        padding: 0.7rem 0.9rem;
+      }
+
+      .nav-cta {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .btn {
+        white-space: normal;
+        text-align: center;
+      }
+
+      .location-card {
+        padding: 1.35rem;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leader-featured {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .leader-featured .contact-lines {
+        align-items: center;
+      }
+
+      .event-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .event-date {
+        justify-self: start;
+      }
+
+      .cta-banner-content {
+        padding: 1.85rem 1.35rem;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 1.25rem;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na hlavní obsah</a>
+
+  <!-- Horní navigace -->
+  <header class="site-header" id="nahoru">
+    <div class="container header-inner">
+      <a class="brand" href="#nahoru">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1b4332"/>
+          <path d="M32 10c-4.2 6.8-6.4 13.1-6.4 19.2 0 4.3 1.4 7.7 3.5 10.1-2.5-1.1-5.6-3.7-6.6-7.7-1.1-4.3-4.6-6.8-8.5-5.6-3.7 1.1-5.6 5.2-4.1 8.8 1.5 3.6 5.6 5.4 9.7 5.2 2.2-.1 4.1-.6 5.5-1.3-.3 1.6-.9 3.2-1.9 4.7h-4.7c-1.1 0-2 .9-2 2s.9 2 2 2h7.6c.8 2.8 2.4 5.1 4.9 6.6 2.5-1.5 4.1-3.8 4.9-6.6h7.6c1.1 0 2-.9 2-2s-.9-2-2-2h-4.7c-1-1.5-1.6-3.1-1.9-4.7 1.4.7 3.3 1.2 5.5 1.3 4.1.2 8.2-1.6 9.7-5.2 1.5-3.6-.4-7.7-4.1-8.8-3.9-1.2-7.4 1.3-8.5 5.6-1 4-4.1 6.6-6.6 7.7 2.1-2.4 3.5-5.8 3.5-10.1 0-6.1-2.2-12.4-6.4-19.2z" fill="#f4d58d"/>
+        </svg>
+        <span>
+          Středisko Rotunda
+          <span class="brand-sub">Junák – český skaut, Hradec Králové</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="siteNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Hlavní navigace">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#o-nas">O nás</a></li>
+          <li><a class="nav-link" href="#oddily">Oddíly</a></li>
+          <li><a class="nav-link" href="#akce">Aktuality a akce</a></li>
+          <li><a class="nav-link" href="#galerie">Fotogalerie</a></li>
+          <li><a class="nav-link" href="#dokumenty">Dokumenty</a></li>
+          <li><a class="nav-link" href="#kontakty">Kontakty</a></li>
+          <li><a class="btn btn-primary nav-cta" href="mailto:anna.kralova@skaut.cz">Přidej se k nám</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <!-- Hero sekce -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Všechny oddíly přijímají nové členy
+          </div>
+          <h1>Skautské středisko <span>Rotunda</span> Hradec Králové</h1>
+          <p class="hero-text">
+            Vítejte na stránkách střediska Rotunda z Hradce Králové, které se nachází v Šimkových sadech. Máme k dispozici místnost se sociálním zázemím v nově zrekonstruované budově Rotundy, u které jsou vybudována i dětská hřiště.
+          </p>
+          <p class="hero-text">
+            Středisko tvoří čtyři oddíly – dva oddíly starších dětí, jeden oddíl Benjamínků a hudební oddíl známý jako Skautská kapela. Přijďte se k nám podívat na schůzku!
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#oddily">Vybrat oddíl a schůzky</a>
+            <a class="btn btn-secondary" href="#kontakty">Kde nás najdete</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-stat">
+              <strong>4 oddíly</strong>
+              <span>Pro děti od 4 let i hudebníky</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Šimkovy sady</strong>
+              <span>Nově zrekonstruovaná Rotunda</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Každý týden</strong>
+              <span>Pravidelné schůzky a výpravy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img src="assets/rotunda.jpg" alt="Skautská klubovna Rotunda v Šimkových sadech v Hradci Králové" width="1024" height="683">
+            <div class="hero-photo-caption">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Klubovna Rotunda – centrum Šimkových sadů
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O nás / Co děti zažijí -->
+    <section id="o-nas" class="section-alt">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="section-eyebrow">O středisku</span>
+            <h2 class="section-title">S námi děti zažijí a objeví</h2>
+            <p class="section-lead" style="margin-bottom: 1.5rem;">
+              Skauting v našem středisku spojuje pobyt v přírodě, partu dobrých kamarádů a praktické dovednosti do života.
+            </p>
+            <div class="about-card">
+              <p>
+                Jsme součástí organizace <strong>Junák – český skaut, středisko Rotunda Hradec Králové, z. s.</strong> Naše zázemí v Šimkových sadech nabízí bezprostřední blízkost zeleně a dětských hřišť, takže většinu času za pěkného počasí trávíme venku.
+              </p>
+              <p>
+                Kromě pravidelných týdenních schůzek vyráží oddíly na víkendové výpravy, podílí se na tradičním rozvozu Betlémského světla a v červenci pořádají čtrnáctidenní letní tábory.
+              </p>
+            </div>
+          </div>
+
+          <div class="values-grid" aria-label="Co s námi děti zažijí">
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Dobrodružství nejen v přírodě
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Zábavu s dobrými kamarády
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Pohyb
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Pomoc druhým
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Praktické dovednosti
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Zdravé sebevědomí
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Samostatnost i spolupráci
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Prostor pro to, co tě baví
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Sílu charakteru
+            </div>
+            <div class="value-pill">
+              <span class="value-check" aria-hidden="true">&#10003;</span>
+              Příležitost neustále se učit a rozvíjet
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Naše oddíly -->
+    <section id="oddily">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Naše oddíly</span>
+          <h2 class="section-title">Čtyři oddíly pod jednou střechou</h2>
+          <p class="section-lead">
+            Vyberte si oddíl podle věku a zaměření. Všechny oddíly přijímají nové členy – stačí se ozvat vedoucímu nebo se přijít podívat přímo na schůzku do Rotundy.
+          </p>
+        </div>
+
+        <div class="units-grid">
+          <!-- 2. oddíl -->
+          <article class="unit-card">
+            <div class="unit-top">
+              <img class="unit-emblem" src="assets/oddil-2.png" alt="Znak 2. chlapeckého oddílu" width="68" height="68" loading="lazy">
+              <div>
+                <h3 class="unit-title">2. chlapecký oddíl</h3>
+                <span class="unit-age">Kluci od 7 do 15 let</span>
+              </div>
+            </div>
+            <div class="unit-schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Schůzky: pondělí 16:30 – 18:00 (Rotunda)
+            </div>
+            <p class="unit-desc">
+              Pokud jsi už oslavil 6. narozeniny, jsi společenský a kamarádský, nevadí ti vyrazit do přírody v každé roční době a za každého počasí, rád se dozvídáš nové a zajímavé věci, jsi hravý, ale umíš i přiložit ruku k dílu, přijď se k nám podívat.
+            </p>
+            <div class="unit-contacts">
+              <div class="unit-person">
+                <span class="unit-person-name">Petra Školoudová – Medvídě</span>
+                <span class="unit-person-role">vedoucí oddílu</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420604381311">+420 604 381 311</a>
+                <a href="mailto:skoloudova.petra@skaut.cz">skoloudova.petra@skaut.cz</a>
+              </div>
+              <div class="unit-person" style="margin-top: 0.35rem;">
+                <span class="unit-person-name">Jiří Hloušek – Šmudla</span>
+                <span class="unit-person-role">zástupce vedoucí</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420736740229">+420 736 740 229</a>
+                <a href="mailto:jiri.hlousek@skaut.cz">jiri.hlousek@skaut.cz</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. oddíl -->
+          <article class="unit-card">
+            <div class="unit-top">
+              <img class="unit-emblem" src="assets/oddil-11.png" alt="Znak 11. oddílu" width="68" height="68" loading="lazy">
+              <div>
+                <h3 class="unit-title">11. oddíl</h3>
+                <span class="unit-age">Holky a kluci od 7 let</span>
+              </div>
+            </div>
+            <div class="unit-schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Schůzky: úterý 16:30 – 18:00 (Rotunda)
+            </div>
+            <p class="unit-desc">
+              Jsme koedukovaný oddíl, což znamená, že se u nás schází holky a kluci ve věku od sedmi let. Momentálně máme dvě družinky rozdělené podle věku – skauti a skautky a vlčata a světlušky.
+            </p>
+            <div class="unit-contacts">
+              <div class="unit-person">
+                <span class="unit-person-name">Tomáš Zika – Šaman</span>
+                <span class="unit-person-role">vedoucí 11. oddílu</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420605966843">+420 605 966 843</a>
+                <a href="mailto:zikat@centrum.cz">zikat@centrum.cz</a>
+              </div>
+              <div class="unit-person" style="margin-top: 0.35rem;">
+                <span class="unit-person-name">Luboš Vejr – Saranče</span>
+                <span class="unit-person-role">zástupce vedoucího</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420604446015">+420 604 446 015</a>
+                <a href="mailto:lubos.vejr@seznam.cz">lubos.vejr@seznam.cz</a>
+              </div>
+            </div>
+            <div class="unit-extra">
+              <a class="chip-link" href="assets/Rotunda_info.jpg" target="_blank" rel="noopener">Informace pro rodiče (JPG)</a>
+              <a class="chip-link" href="https://11-oddil-hk.rajce.idnes.cz/" target="_blank" rel="noopener">Starší fotky (Rajče)</a>
+            </div>
+          </article>
+
+          <!-- 13. oddíl Lvíčata -->
+          <article class="unit-card">
+            <div class="unit-top">
+              <img class="unit-emblem" src="assets/oddil-13.png" alt="Znak 13. oddílu Lvíčata" width="68" height="68" loading="lazy">
+              <div>
+                <h3 class="unit-title">13. oddíl Lvíčata (Benjamínci)</h3>
+                <span class="unit-age">Holky a kluci od 4 do 7 let</span>
+              </div>
+            </div>
+            <div class="unit-schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Schůzky: čtvrtek 16:30 – 18:00 (Rotunda)
+            </div>
+            <p class="unit-desc">
+              Pokračujeme v naší činnosti s dětmi ve věku 4 až 7 let. Schůzky jsou koncipované jako převážně herní s prvky skautingu. Co dovolí počasí, trávíme čas venku, najde se čas i na malé rukodělné činnosti.
+            </p>
+            <div class="unit-contacts">
+              <div class="unit-person">
+                <span class="unit-person-name">Anna Králová – Anička</span>
+                <span class="unit-person-role">vedoucí oddílu Benjamínků</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420739651109">+420 739 651 109</a>
+                <a href="mailto:anna.kralova@skaut.cz">anna.kralova@skaut.cz</a>
+              </div>
+              <div class="unit-person" style="margin-top: 0.35rem;">
+                <span class="unit-person-name">Tomáš Cink – Amigo</span>
+                <span class="unit-person-role">zástupce vedoucí</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420603110171">+420 603 110 171</a>
+                <a href="mailto:tomascink@gmail.com">tomascink@gmail.com</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. hudební oddíl -->
+          <article class="unit-card">
+            <div class="unit-top">
+              <img class="unit-emblem" src="assets/oddil-9.png" alt="Znak 9. hudebního oddílu Skautská kapela" width="68" height="68" loading="lazy">
+              <div>
+                <h3 class="unit-title">9. hudební oddíl – Skautská kapela</h3>
+                <span class="unit-age">Holky a kluci od 10 let s hudebním nástrojem</span>
+              </div>
+            </div>
+            <div class="unit-schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Schůzky: čtvrtek
+            </div>
+            <p class="unit-desc">
+              Skautská kapela je známá po celém skautském světě nejen u nás, ale i v Evropě – v roce 2019 oslavila 85 let od svého založení a hrála už na světovém Jamboree v roce 1947 ve Francii. Soubor tvoří 17 registrovaných skautů a další hudebníci. Stále přibíráme nové členy od 10 let hrající na dechový hudební nástroj.
+            </p>
+            <div class="unit-contacts">
+              <div class="unit-person">
+                <span class="unit-person-name">Vladislav Bydžovský</span>
+                <span class="unit-person-role">kontakt na Skautskou kapelu</span>
+              </div>
+              <div class="unit-links-row">
+                <a href="tel:+420774735708">+420 774 735 708</a>
+                <a href="mailto:bydzovskyv@gmail.com">bydzovskyv@gmail.com</a>
+              </div>
+            </div>
+            <div class="unit-extra">
+              <a class="chip-link" href="https://skautskadechovka.webnode.cz/" target="_blank" rel="noopener">skautskadechovka.webnode.cz &#8599;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Výzva k zapojení -->
+    <section class="cta-section" aria-label="Přidej se k nám">
+      <div class="container">
+        <div class="cta-banner">
+          <img class="cta-banner-bg" src="assets/banner-skauting.jpg" alt="" loading="lazy">
+          <div class="cta-banner-overlay" aria-hidden="true"></div>
+          <div class="cta-banner-content">
+            <div>
+              <h2>Najdi prostor pro to, co tě baví, získej praktické dovednosti a zdravé sebevědomí!</h2>
+              <p>Napište nám a domluvte si první nezávaznou návštěvu na schůzce.</p>
+            </div>
+            <a class="btn btn-light" href="mailto:anna.kralova@skaut.cz">Přidej se k nám!</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aktuality a Akce -->
+    <section id="akce">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dění ve středisku</span>
+          <h2 class="section-title">Aktuality a přehled akcí</h2>
+          <p class="section-lead">
+            Novinky ze střediska Rotunda a přehled oddílových výprav a letních táborů.
+          </p>
+        </div>
+
+        <div class="news-events-grid">
+          <!-- Aktuality -->
+          <div>
+            <h3 class="column-title">Aktuality</h3>
+            <div class="news-list">
+              <article class="news-card">
+                <div class="news-meta">31. 10. 2026 &middot; Středisko</div>
+                <h3>Aktualizace webu</h3>
+                <p>
+                  Na konci října proběhla dávno potřebná aktualizace webových stránek střediska. Prosíme o shovívavost, na stránkách se stále pracuje a snažíme se je vylepšovat.
+                </p>
+              </article>
+
+              <article class="news-card">
+                <div class="news-meta">31. 10. 2026 &middot; Středisko</div>
+                <h3>Proběhl střediskový sněm</h3>
+                <p>
+                  Na konci září proběhl střediskový sněm, kde bylo zvoleno vedení střediska – na vedoucích pozicích se nic nezměnilo, vedoucí střediska byla zvolena Petra Školoudová – Medvídě a její zástupkyní zůstala Anna Králová – Anička.
+                </p>
+                <p>
+                  Zvolena byla také revizní komise střediska a kandidáti na okresní a krajské sněmy.
+                </p>
+              </article>
+
+              <article class="news-card">
+                <div class="news-meta">31. 10. 2026 &middot; Všechny oddíly</div>
+                <h3>Vítáme nové členy střediska</h3>
+                <p>
+                  Na začátku září 2026 nám začal nový skautský rok a všechny oddíly přivítaly nové členy. Schůzky začaly již v prvním týdnu školy a oddíly chystají plány na výpravy a výlety.
+                </p>
+              </article>
+
+              <article class="news-card">
+                <div class="news-meta">8. 10. 2025 &middot; 2. oddíl, 11. oddíl, Benjamínci</div>
+                <h3>Nový skautský rok 2025/2026</h3>
+                <p>
+                  V září nám začal nový skautský rok 2025/2026. Přivítali jsme opět hodně nových benjamínků do našeho oddílu Lvíčat, starší děti přestoupily do 2. a 11. oddílu. Těšíme se na nová dobrodružství!
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Přehled akcí -->
+          <div>
+            <h3 class="column-title">Akce a tábory</h3>
+            <div class="events-box">
+              <p class="events-note">
+                Přehled akcí převzatý ze stránky Akce (poslední aktualizace 8. 10. 2025):
+              </p>
+              <ul class="event-list">
+                <li class="event-item">
+                  <span class="event-date">10. – 12. 10. 2025</span>
+                  <span>Výprava do Nové Paky – <strong>2. oddíl</strong></span>
+                </li>
+                <li class="event-item">
+                  <span class="event-date">17. – 19. 10. 2025</span>
+                  <span>Výprava do Kolína – <strong>11. oddíl</strong></span>
+                </li>
+                <li class="event-item">
+                  <span class="event-date">7. – 9. 11. 2025</span>
+                  <span>Josefov – <strong>2. oddíl</strong></span>
+                </li>
+                <li class="event-item">
+                  <span class="event-date">8. 11. 2025</span>
+                  <span>Výlet po Hradci – <strong>Lvíčata</strong></span>
+                </li>
+                <li class="event-item">
+                  <span class="event-date">29. 11. 2025</span>
+                  <span>Hra O poklad hradeckých měšťanů – <strong>oba oddíly</strong></span>
+                </li>
+                <li class="event-item">
+                  <span class="event-date">13. 12. 2025</span>
+                  <span>Přijede Betlémské světlo – <strong>zajišťuje 2. oddíl</strong></span>
+                </li>
+              </ul>
+
+              <div class="camp-box">
+                <h4>Proběhlo: Tábory 2025</h4>
+                <p>
+                  Prvních 14 dní v červenci opět proběhly letní tábory. 2. oddíl byl letos na Kačerově, 11. oddíl tradičně na Bečkově u Žacléře.
+                </p>
+              </div>
+
+              <!--
+                ========================================================================
+                VOLITELNÉ VLOŽENÍ SDÍLENÉHO GOOGLE KALENDÁŘE
+                ========================================================================
+                Chcete-li zde zobrazovat živý kalendář akcí, odkomentujte blok níže
+                a v atributu src nahraďte "VASE_ID_KALENDARE" za veřejné ID vašeho
+                Google Kalendáře (Nastavení kalendáře -> Integrovat kalendář -> Kód pro vložení):
+
+                <div style="margin-top: 1.5rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                  <iframe
+                    src="https://calendar.google.com/calendar/embed?src=VASE_ID_KALENDARE&ctz=Europe%2FPrague&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0"
+                    style="border: 0; width: 100%; height: 380px; display: block;"
+                    title="Kalendář akcí střediska Rotunda"
+                    loading="lazy">
+                  </iframe>
+                </div>
+                ========================================================================
+              -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fotogalerie -->
+    <section id="galerie" class="section-tint">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Fotogalerie</span>
+          <h2 class="section-title">Momentky z výprav a táborů</h2>
+          <p class="section-lead">
+            Fotografie se načítají automaticky z alb na Google Disku. Kliknutím na libovolný snímek otevřete prohlížeč na celou obrazovku.
+          </p>
+        </div>
+
+        <div id="galleryDemoNotice" class="gallery-demo-notice" hidden>
+          <span aria-hidden="true">&#9432;</span>
+          <span>
+            <strong>Ukázkový režim galerie:</strong> Zatím není nastavena adresa Google Apps Scriptu (<code>GALLERY_API_URL</code>). Níže vidíte ukázková demo alba pro vyzkoušení zobrazení a Lightboxu. Postup napojení na Google Disk najdete v souboru <code>README.md</code>.
+          </span>
+        </div>
+
+        <div id="galleryTabs" class="gallery-tabs" role="tablist" aria-label="Výběr fotoalba"></div>
+        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+
+        <div class="gallery-archive">
+          <span>
+            <strong>Starší fotky 11. oddílu:</strong> Archivní alba najdete na Rajčeti (přístupové jméno a heslo jsou pouze pro rodiče dětí, které navštěvují oddíl).
+          </span>
+          <a class="btn btn-secondary" href="https://11-oddil-hk.rajce.idnes.cz/" target="_blank" rel="noopener">
+            Otevřít Rajče 11. oddílu &#8599;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dokumenty a odkazy -->
+    <section id="dokumenty" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Ke stažení</span>
+          <h2 class="section-title">Dokumenty a užitečné odkazy</h2>
+          <p class="section-lead">
+            Materiály pro rodiče, střediskové dokumenty a odkazy na oddílové stránky.
+          </p>
+        </div>
+
+        <div class="docs-grid">
+          <a class="doc-card" href="assets/Rotunda_info.jpg" target="_blank" rel="noopener">
+            <span class="doc-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Informace pro rodiče – 11. oddíl</h3>
+              <p>Co nosit na schůzku, časy schůzek a informace k omlouvání dětí.</p>
+              <span class="doc-tag">Obrázek JPG &middot; lokální kopie</span>
+            </div>
+          </a>
+
+          <a class="doc-card" href="assets/VyrocniZprava2019.pdf" target="_blank" rel="noopener">
+            <span class="doc-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Výroční zpráva střediska 2019</h3>
+              <p>Přehled činnosti a akcí našeho střediska za rok 2019.</p>
+              <span class="doc-tag">Dokument PDF</span>
+            </div>
+          </a>
+
+          <a class="doc-card" href="https://skautskadechovka.webnode.cz/" target="_blank" rel="noopener">
+            <span class="doc-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Web Skautské kapely</h3>
+              <p>Stránky 9. hudebního oddílu střediska Rotunda (skautskadechovka.webnode.cz).</p>
+              <span class="doc-tag">Externí odkaz &#8599;</span>
+            </div>
+          </a>
+
+          <a class="doc-card" href="https://11-oddil-hk.rajce.idnes.cz/" target="_blank" rel="noopener">
+            <span class="doc-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Archiv fotek 11. oddílu</h3>
+              <p>Starší fotografie z akcí na Rajčeti (zaheslováno pro rodiče členů).</p>
+              <span class="doc-tag">Rajče.cz &#8599;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakty a mapa -->
+    <section id="kontakty">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Kontakty</span>
+          <h2 class="section-title">Vedení střediska a oddílů</h2>
+          <p class="section-lead">
+            Máte dotaz ohledně přihlášení dítěte nebo programu schůzek? Neváhejte se ozvat vedení střediska či přímo vedoucím jednotlivých oddílů.
+          </p>
+        </div>
+
+        <!-- Vedení střediska -->
+        <div class="leaders-main-grid">
+          <article class="leader-featured">
+            <img class="leader-avatar leader-avatar-petra" src="assets/leader-petra.jpg" alt="Petra Školoudová – Medvídě" width="112" height="112" loading="lazy">
+            <div>
+              <h3 class="leader-name">Petra Školoudová – Medvídě</h3>
+              <p class="leader-role">vedoucí střediska a vedoucí 2. oddílu</p>
+              <div class="contact-lines">
+                <a class="contact-line" href="tel:+420604381311">Mobil: +420 604 381 311</a>
+                <a class="contact-line" href="mailto:skoloudova.petra@skaut.cz">E-mail: skoloudova.petra@skaut.cz</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="leader-featured">
+            <img class="leader-avatar leader-avatar-anna" src="assets/leader-anna.jpg" alt="Anna Králová – Anička" width="112" height="112" loading="lazy">
+            <div>
+              <h3 class="leader-name">Anna Králová – Anička</h3>
+              <p class="leader-role">zástupce vedoucí střediska a vedoucí oddílu Benjamínků</p>
+              <div class="contact-lines">
+                <a class="contact-line" href="tel:+420739651109">Mobil: +420 739 651 109</a>
+                <a class="contact-line" href="mailto:anna.kralova@skaut.cz">E-mail: anna.kralova@skaut.cz</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Další vedoucí -->
+        <div class="leaders-sub-grid">
+          <article class="leader-compact">
+            <h3>Tomáš Zika – Šaman</h3>
+            <p class="leader-role">vedoucí 11. oddílu</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="tel:+420605966843">+420 605 966 843</a>
+              <a class="contact-line" href="mailto:zikat@centrum.cz">zikat@centrum.cz</a>
+            </div>
+          </article>
+
+          <article class="leader-compact">
+            <h3>Luboš Vejr – Saranče</h3>
+            <p class="leader-role">zástupce vedoucího 11. oddílu</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="tel:+420604446015">+420 604 446 015</a>
+              <a class="contact-line" href="mailto:lubos.vejr@seznam.cz">lubos.vejr@seznam.cz</a>
+            </div>
+          </article>
+
+          <article class="leader-compact">
+            <h3>Tomáš Cink – Amigo</h3>
+            <p class="leader-role">zástupce vedoucí 13. oddílu Lvíčat</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="tel:+420603110171">+420 603 110 171</a>
+              <a class="contact-line" href="mailto:tomascink@gmail.com">tomascink@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="leader-compact">
+            <h3>Jiří Hloušek – Šmudla</h3>
+            <p class="leader-role">zástupce vedoucí 2. oddílu</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="tel:+420736740229">+420 736 740 229</a>
+              <a class="contact-line" href="mailto:jiri.hlousek@skaut.cz">jiri.hlousek@skaut.cz</a>
+            </div>
+          </article>
+
+          <article class="leader-compact">
+            <h3>Vladislav Bydžovský</h3>
+            <p class="leader-role">kontakt – 9. hudební oddíl (Skautská kapela)</p>
+            <div class="contact-lines">
+              <a class="contact-line" href="tel:+420774735708">+420 774 735 708</a>
+              <a class="contact-line" href="mailto:bydzovskyv@gmail.com">bydzovskyv@gmail.com</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Kde nás najdete -->
+        <div class="location-grid">
+          <div class="location-card">
+            <div>
+              <h3 style="font-size: 1.45rem; margin-bottom: 1.25rem;">Kde nás najdete</h3>
+              <dl class="info-dl">
+                <div>
+                  <dt>Oficiální název a adresa</dt>
+                  <dd>
+                    Junák – český skaut, středisko Rotunda Hradec Králové, z. s.<br>
+                    Buzulucká 1269, 500 03 Hradec Králové
+                  </dd>
+                </div>
+                <div>
+                  <dt>Střediskový e-mail</dt>
+                  <dd><a href="mailto:rotunda-hk@skaut.cz">rotunda-hk@skaut.cz</a></dd>
+                </div>
+                <div>
+                  <dt>IČ</dt>
+                  <dd>62690451</dd>
+                </div>
+                <div>
+                  <dt>Klubovna Rotunda</dt>
+                  <dd>Najdete nás v centru Šimkových sadů (GPS: 50.21504° N, 15.83920° E)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div>
+              <a class="btn btn-primary" href="https://mapy.com/s/detatokose" target="_blank" rel="noopener">
+                Zobrazit klubovnu na Mapy.com &#8599;
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe
+              class="map-frame"
+              title="Mapa klubovny Rotunda v Šimkových sadech v Hradci Králové"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=15.8342%2C50.2125%2C15.8442%2C50.2176&amp;layer=mapnik&amp;marker=50.2150379%2C15.8392016">
+            </iframe>
+            <div class="map-footer">
+              <span>Šimkovy sady, Hradec Králové</span>
+              <a href="https://mapy.com/s/detatokose" target="_blank" rel="noopener">Otevřít větší mapu &#8599;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Podporují nás -->
+        <div class="supporters-bar">
+          <div>
+            <h3>Podporují nás</h3>
+            <p>Děkujeme statutárnímu městu Hradec Králové za podporu naší činnosti.</p>
+          </div>
+          <img class="supporter-logo" src="assets/logo-mesta-hk.png" alt="Logo města Hradec Králové" width="300" height="142" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patička -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="currentYear">2026</span> Junák – český skaut, středisko Rotunda Hradec Králové, z. s.
+      </div>
+      <nav class="footer-links" aria-label="Odkazy v patičce">
+        <a href="#o-nas">O nás</a>
+        <a href="#oddily">Oddíly</a>
+        <a href="#akce">Aktuality</a>
+        <a href="#galerie">Fotogalerie</a>
+        <a href="#kontakty">Kontakty</a>
+        <a href="#nahoru">Nahoru &#8593;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightbox pro fotogalerii -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Prohlížeč fotografií" aria-hidden="true">
+    <div class="lightbox-top">
+      <span id="lightboxCounter">1 / 1</span>
+      <button class="lightbox-btn" id="lightboxClose" type="button" aria-label="Zavřít prohlížeč (Esc)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="lightbox-btn lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Předchozí fotka">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+
+    <button class="lightbox-btn lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Další fotka">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURACE DYNAMICKÉ FOTOGALERIE (Google Apps Script Web App URL)
+    // =========================================================================
+    // Po nasazení google-apps-script.js vložte výslednou URL do uvozovek níže.
+    // Pokud zůstane prázdná, zobrazí se ukázková demo alba.
+    const GALLERY_API_URL = "";
+
+    // =========================================================================
+    // POMOCNÁ FUNKCE PRO DEMO PLACEHOLDER OBRÁZKY (fungují i plně offline)
+    // =========================================================================
+    function createDemoSvg(title, subtitle, c1, c2, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="640" fill="url(#g)"/>
+          <circle cx="760" cy="145" r="72" fill="${accent}" opacity="0.34"/>
+          <circle cx="760" cy="145" r="46" fill="${accent}" opacity="0.45"/>
+          <path d="M0 455 L195 275 L370 405 L575 225 L790 405 L960 295 L960 640 L0 640 Z" fill="#102a1f" opacity="0.24"/>
+          <path d="M0 520 L165 405 L340 505 L540 375 L745 495 L960 395 L960 640 L0 640 Z" fill="#102a1f" opacity="0.36"/>
+          <path d="M430 435 L480 345 L530 435 Z" fill="${accent}" opacity="0.82"/>
+          <path d="M465 435 L480 385 L495 435 Z" fill="#102a1f" opacity="0.65"/>
+          <rect x="44" y="42" width="178" height="38" rx="19" fill="rgba(16,42,31,0.52)"/>
+          <text x="133" y="67" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Ukázková fotka</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEMO_ALBUMS = [
+      {
+        name: "Klubovna a schůzky v Šimkových sadech",
+        date: "Ukázkové album",
+        photos: [
+          {
+            url: "assets/rotunda.jpg",
+            thumb: "assets/rotunda.jpg",
+            title: "Naše nově zrekonstruovaná klubovna Rotunda"
+          },
+          {
+            url: createDemoSvg("Hry v Šimkových sadech", "Odpolední schůzka pod stromy", "#1b4332", "#40916c", "#f4d58d"),
+            thumb: createDemoSvg("Hry v Šimkových sadech", "Odpolední schůzka pod stromy", "#1b4332", "#40916c", "#f4d58d"),
+            title: "Hry v Šimkových sadech"
+          },
+          {
+            url: createDemoSvg("Uzlování a šifry", "Praktické skautské dovednosti", "#245740", "#52b788", "#fef3c7"),
+            thumb: createDemoSvg("Uzlování a šifry", "Praktické skautské dovednosti", "#245740", "#52b788", "#fef3c7"),
+            title: "Uzlování a šifry"
+          },
+          {
+            url: createDemoSvg("Rukodělky Lvíčat", "Tvoření našich Benjamínků", "#2d6a4f", "#74c69d", "#fde68a"),
+            thumb: createDemoSvg("Rukodělky Lvíčat", "Tvoření našich Benjamínků", "#2d6a4f", "#74c69d", "#fde68a"),
+            title: "Rukodělky Lvíčat"
+          }
+        ]
+      },
+      {
+        name: "Letní tábory – Kačerov a Bečkov",
+        date: "Ukázkové album",
+        photos: [
+          {
+            url: createDemoSvg("Stavba táborových stanů", "Čtrnáct dní v přírodě", "#1b4332", "#2d6a4f", "#f4d58d"),
+            thumb: createDemoSvg("Stavba táborových stanů", "Čtrnáct dní v přírodě", "#1b4332", "#2d6a4f", "#f4d58d"),
+            title: "Stavba táborových stanů"
+          },
+          {
+            url: createDemoSvg("Celotáborová hra", "Dobrodružství s kamarády", "#386641", "#6a994e", "#f2e8cf"),
+            thumb: createDemoSvg("Celotáborová hra", "Dobrodružství s kamarády", "#386641", "#6a994e", "#f2e8cf"),
+            title: "Celotáborová hra"
+          },
+          {
+            url: createDemoSvg("Večerní táborák", "Zpívání s kytarou pod hvězdami", "#5c3c09", "#9f6718", "#fde68a"),
+            thumb: createDemoSvg("Večerní táborák", "Zpívání s kytarou pod hvězdami", "#5c3c09", "#9f6718", "#fde68a"),
+            title: "Večerní táborák"
+          }
+        ]
+      },
+      {
+        name: "Podzimní výpravy a Betlémské světlo",
+        date: "Ukázkové album",
+        photos: [
+          {
+            url: createDemoSvg("Výprava do podzimního lesa", "Víkendové putování oddílů", "#6c4620", "#a66a2c", "#fef3c7"),
+            thumb: createDemoSvg("Výprava do podzimního lesa", "Víkendové putování oddílů", "#6c4620", "#a66a2c", "#fef3c7"),
+            title: "Výprava do podzimního lesa"
+          },
+          {
+            url: createDemoSvg("O poklad hradeckých měšťanů", "Městská hra obou oddílů", "#1e4b3a", "#3a7d62", "#f4d58d"),
+            thumb: createDemoSvg("O poklad hradeckých měšťanů", "Městská hra obou oddílů", "#1e4b3a", "#3a7d62", "#f4d58d"),
+            title: "Hra O poklad hradeckých měšťanů"
+          },
+          {
+            url: createDemoSvg("Betlémské světlo u Rotundy", "Tradiční předvánoční setkání", "#18334a", "#2b5876", "#fde68a"),
+            thumb: createDemoSvg("Betlémské světlo u Rotundy", "Tradiční předvánoční setkání", "#18334a", "#2b5876", "#fde68a"),
+            title: "Betlémské světlo u Rotundy"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // NAVIGACE A MOBILNÍ MENU
+    // =========================================================================
+    const navToggle = document.getElementById("navToggle");
+    const siteNav = document.getElementById("siteNav");
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+
+    if (navToggle && siteNav) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = siteNav.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Zavřít menu" : "Otevřít menu");
+      });
+
+      siteNav.addEventListener("click", (e) => {
+        if (e.target.closest("a")) {
+          siteNav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Zvýraznění aktivní sekce v navigaci při scrollování
+    const observedSections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && observedSections.length) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+            }
+          }
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      observedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
+
+    // Aktuální rok v patičce
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) {
+      yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+    }
+
+    // =========================================================================
+    // FOTOGALERIE A LIGHTBOX
+    // =========================================================================
+    const tabsEl = document.getElementById("galleryTabs");
+    const gridEl = document.getElementById("galleryGrid");
+    const demoNoticeEl = document.getElementById("galleryDemoNotice");
+
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let albumsData = [];
+    let activeAlbumIndex = 0;
+    let activePhotoIndex = 0;
+    let lastFocusedEl = null;
+
+    function renderAlbums(albums) {
+      albumsData = Array.isArray(albums) ? albums.filter((a) => Array.isArray(a.photos) && a.photos.length > 0) : [];
+
+      if (!albumsData.length) {
+        tabsEl.innerHTML = "";
+        gridEl.innerHTML = '<div class="gallery-status">Zatím zde nejsou žádná zveřejněná fotoalba.</div>';
+        return;
+      }
+
+      activeAlbumIndex = 0;
+      renderTabs();
+      renderPhotos(0);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      albumsData.forEach((album, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "album-tab" + (idx === activeAlbumIndex ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === activeAlbumIndex));
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = album.name || "Album " + (idx + 1);
+        btn.appendChild(nameSpan);
+
+        if (album.date) {
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "album-tab-date";
+          dateSpan.textContent = album.date;
+          btn.appendChild(dateSpan);
+        }
+
+        btn.addEventListener("click", () => {
+          activeAlbumIndex = idx;
+          renderTabs();
+          renderPhotos(idx);
+        });
+
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderPhotos(albumIdx) {
+      const album = albumsData[albumIdx];
+      gridEl.innerHTML = "";
+      if (!album) return;
+
+      album.photos.forEach((photo, photoIdx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "photo-card";
+        card.setAttribute("aria-label", "Zvětšit fotografii: " + (photo.title || album.name));
+
+        const img = document.createElement("img");
+        img.src = photo.thumb || photo.url;
+        img.alt = photo.title || album.name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        card.appendChild(img);
+
+        if (photo.title) {
+          const cap = document.createElement("span");
+          cap.className = "photo-card-caption";
+          cap.textContent = photo.title;
+          card.appendChild(cap);
+        }
+
+        card.addEventListener("click", () => openLightbox(photoIdx, card));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function updateLightboxView() {
+      const album = albumsData[activeAlbumIndex];
+      if (!album || !album.photos.length) return;
+
+      const total = album.photos.length;
+      activePhotoIndex = ((activePhotoIndex % total) + total) % total;
+      const photo = album.photos[activePhotoIndex];
+
+      lightboxImg.referrerPolicy = "no-referrer";
+      lightboxImg.src = photo.url || photo.thumb;
+      lightboxImg.alt = photo.title || album.name;
+      lightboxCaption.textContent = photo.title ? `${album.name} – ${photo.title}` : album.name;
+      lightboxCounter.textContent = `${activePhotoIndex + 1} / ${total}`;
+
+      const hasMultiple = total > 1;
+      lightboxPrev.style.display = hasMultiple ? "" : "none";
+      lightboxNext.style.display = hasMultiple ? "" : "none";
+    }
+
+    function openLightbox(photoIdx, triggerEl) {
+      lastFocusedEl = triggerEl || document.activeElement;
+      activePhotoIndex = photoIdx;
+      updateLightboxView();
+      lightboxEl.classList.add("open");
+      lightboxEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+      lightboxEl.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrev.addEventListener("click", () => {
+      activePhotoIndex -= 1;
+      updateLightboxView();
+    });
+    lightboxNext.addEventListener("click", () => {
+      activePhotoIndex += 1;
+      updateLightboxView();
+    });
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        activePhotoIndex -= 1;
+        updateLightboxView();
+      } else if (e.key === "ArrowRight") {
+        activePhotoIndex += 1;
+        updateLightboxView();
+      }
+    });
+
+    // Podpora dotykového přejíždění (swipe) v Lightboxu
+    let touchStartX = 0;
+    lightboxEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lightboxEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        activePhotoIndex += dx < 0 ? 1 : -1;
+        updateLightboxView();
+      }
+    }, { passive: true });
+
+    async function loadGallery() {
+      if (!GALLERY_API_URL || !GALLERY_API_URL.trim()) {
+        demoNoticeEl.hidden = false;
+        renderAlbums(DEMO_ALBUMS);
+        return;
+      }
+
+      demoNoticeEl.hidden = true;
+      tabsEl.innerHTML = "";
+      gridEl.innerHTML = '<div class="gallery-status">Načítám fotoalba z Google Disku&hellip;</div>';
+
+      try {
+        const res = await fetch(GALLERY_API_URL.trim());
+        if (!res.ok) {
+          throw new Error("Server vrátil stav " + res.status);
+        }
+        const data = await res.json();
+        if (!data || !Array.isArray(data.albums)) {
+          throw new Error("Neplatný formát dat z fotogalerie.");
+        }
+        renderAlbums(data.albums);
+      } catch (err) {
+        console.error("Chyba při načítání fotogalerie:", err);
+        gridEl.innerHTML = `
+          <div class="gallery-status">
+            <p style="margin-bottom: 0.75rem;">Fotogalerii se nepodařilo načíst. Zkontrolujte prosím připojení nebo nasazení Google Apps Scriptu.</p>
+            <button type="button" class="btn btn-secondary" id="galleryRetryBtn">Zkusit znovu</button>
+          </div>
+        `;
+        const retryBtn = document.getElementById("galleryRetryBtn");
+        if (retryBtn) retryBtn.addEventListener("click", loadGallery);
+      }
+    }
+
+    loadGallery();
+  </script>
+</body>
+</html>

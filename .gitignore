@@ -1,0 +1,7 @@
+# Surová záloha původního WordPress webu (nepublikovat na GitHub Pages)
+_backup/
+
+# Systémové soubory
+.DS_Store
+Thumbs.db
+desktop.ini
